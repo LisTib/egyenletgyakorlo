@@ -777,6 +777,7 @@ function record(credit) {
   state.stats[id] = { ok: s.ok + (credit ? 1 : 0), done: s.done + 1 };
   state.streak = credit ? state.streak + 1 : 0;
   save(); renderTopics(); renderTally(); renderRule();
+  if (window.Gamify) Gamify.report({ task: cur.topic, correct: !!credit });
 }
 
 /* ---------- Új feladat ---------- */
@@ -784,6 +785,7 @@ function newQuestion() {
   cur = makeQuestion(state.topic, state.level, prevKey);
   prevKey = cur.key;
   finished = false; hintShown = false; attempts = 0;
+  if (window.Gamify) Gamify.newTask();
   const t = TOPICS.find(x => x.id === cur.topic);
   $('qKind').textContent = state.topic === 'mixed' ? 'Vegyes feladat' : t.kind;
   const step = state.mode === 'step';
@@ -1075,4 +1077,6 @@ $('bReset').addEventListener('click', () => {
 
 load(); renderTopics(); renderOpts(); renderTally(); newQuestion();
 </script>
+<script src="https://webfelgen.hu/static/gamify.js"></script>
+<script>if (window.Gamify) Gamify.init({ topic: 'egyenlet' });</script>
 </body></html>
